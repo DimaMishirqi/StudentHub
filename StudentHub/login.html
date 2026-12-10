@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>התחברות | StudentHub</title>
+  <link rel="icon" href="images/brand.png" type="image/png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+
+<body class="auth-page" data-page="login">
+  <main class="auth-main">
+    <section class="auth-card">
+      <header class="auth-header auth-banner"><a class="brand" href="login.html"><img
+            src="images/studenthub-logo.png" alt="StudentHub" width="2172" height="724"></a></header>
+      <h1 id="auth-title">התחברות</h1>
+      <p class="subtitle">התחברו, הכירו ולמדו יחד</p>
+      <form id="auth-form" novalidate>
+        <label for="email">דוא״ל אוניברסיטאי <span class="required-mark">*</span><input id="email" type="email" required maxlength="120" dir="ltr"
+            placeholder="name@post.bgu.ac.il" autocomplete="username"></label>
+        <div class="password-field"><label for="password">סיסמה <span class="required-mark">*</span></label>
+          <div class="password-container"><input id="password" type="password" dir="ltr" required maxlength="100"
+              minlength="8" autocomplete="current-password"><button type="button" class="password-toggle"
+              id="show-password" title="הצגת סיסמה"><svg viewBox="0 0 24 24">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+                <circle cx="12" cy="12" r="3" />
+                <line class="eye-slash" x1="3" y1="3" x2="21" y2="21" />
+              </svg></button></div>
+        </div>
+        <p id="auth-error" class="notice error" hidden></p>
+        <button class="button primary auth-submit" type="submit">כניסה</button>
+      </form>
+      <section class="demo-panel">
+        <strong>חשבון הדגמה</strong>
+        <p>דוא״ל <bdi>demo@post.bgu.ac.il</bdi><br>קוד הדגמה <bdi>Student123!</bdi></p>
+        <button class="text-button" id="fill-demo" type="button">מילוי פרטי ההדגמה</button>
+      </section>
+      <p class="auth-link">עדיין אין לכם חשבון? <a href="register.html">הרשמה למערכת</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">סביבת הדגמה לסטודנטים של בן־גוריון</footer>
+</body>
+
+</html>

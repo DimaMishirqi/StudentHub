@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>הרשמה למערכת | StudentHub</title>
+  <link rel="icon" href="images/brand.png" type="image/png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+
+<body class="auth-page" data-page="register">
+  <main class="auth-main">
+    <section class="auth-card">
+      <header class="auth-header auth-banner"><a class="brand" href="login.html"><img
+            src="images/studenthub-logo.png" alt="StudentHub" width="2172" height="724"></a></header>
+      <h1 id="auth-title">הרשמה למערכת</h1>
+      <p class="subtitle">פתחו פרופיל כדי להצטרף לקהילת הסטודנטים.</p>
+      <form id="auth-form" novalidate>
+        <div class="form-grid">
+          <label for="first-name">שם פרטי <span class="required-mark">*</span><input id="first-name" required maxlength="40"
+              autocomplete="given-name"></label>
+          <label for="last-name">שם משפחה <span class="required-mark">*</span><input id="last-name" required maxlength="40"
+              autocomplete="family-name"></label>
+        </div>
+        <label for="email">דוא״ל אוניברסיטאי <span class="required-mark">*</span><input id="email" type="email" required maxlength="120" dir="ltr"
+            placeholder="name@post.bgu.ac.il" autocomplete="username"></label>
+        <div class="form-grid">
+          <label for="program">תואר או תוכנית לימודים <span class="required-mark">*</span><input id="program" required maxlength="80"
+              placeholder="למשל ניהול מערכות מידע"></label>
+          <label for="year">שנת לימודים <span class="required-mark">*</span><select id="year" required>
+              <option value="">בחירת שנה</option>
+              <option>א׳</option>
+              <option>ב׳</option>
+              <option>ג׳</option>
+              <option>ד׳</option>
+              <option>ה׳ ומעלה</option>
+            </select></label>
+        </div>
+        <div class="form-grid">
+          <div class="password-field"><label for="password">סיסמה <span class="required-mark">*</span></label>
+            <div class="password-container"><input id="password" type="password" dir="ltr" required maxlength="100"
+                minlength="8" autocomplete="new-password"><button type="button" class="password-toggle"
+                id="show-password" title="הצגת סיסמה"><svg viewBox="0 0 24 24">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+                  <circle cx="12" cy="12" r="3" />
+                  <line class="eye-slash" x1="3" y1="3" x2="21" y2="21" />
+                </svg></button></div>
+          </div>
+          <div class="password-field"><label for="confirm-password">אימות סיסמה <span class="required-mark">*</span></label>
+            <div class="password-container"><input id="confirm-password" type="password" dir="ltr" required
+                maxlength="100" autocomplete="new-password"><button type="button" class="password-toggle"
+                id="show-confirm-password" title="הצגת סיסמה"><svg viewBox="0 0 24 24">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+                  <circle cx="12" cy="12" r="3" />
+                  <line class="eye-slash" x1="3" y1="3" x2="21" y2="21" />
+                </svg></button></div>
+          </div>
+        </div>
+        <p class="form-hint">הקלידו סיסמת תרגול בת 8 תווים לפחות, עם אות אנגלית גדולה וקטנה, ספרה וסימן מיוחד, ללא
+          רווחים. לאחר ההרשמה משתמשים בקוד ההדגמה המשותף המופיע בעמוד ההתחברות.</p>
+        <p id="auth-error" class="notice error" hidden></p>
+        <button class="button primary auth-submit" type="submit">הרשמה</button>
+      </form>
+      <p class="auth-link">כבר יש לכם חשבון? <a href="login.html">התחברות</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">סביבת הדגמה לסטודנטים של בן־גוריון</footer>
+</body>
+
+</html>

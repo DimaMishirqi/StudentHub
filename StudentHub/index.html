@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>הקבוצות שלי | StudentHub</title>
+  <link rel="icon" href="images/brand.png" type="image/png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/groups.js" defer></script>
+  <script src="js/group-form.js" defer></script>
+</head>
+
+<body data-page="home" class="app" hidden>
+  <aside class="sidebar">
+    <div class="side-heading">
+      <a class="brand" href="index.html"><img src="images/studenthub-logo.png"
+          alt="StudentHub" width="2172" height="724"></a>
+      <button type="button" class="menu-toggle button secondary" id="menu-toggle">☰ <span>תפריט</span></button>
+    </div>
+    <nav id="site-nav">
+      <a href="index.html" class="current-page"><img src="images/groups.png" alt=""> הקבוצות שלי</a>
+      <a href="groups.html"><img src="images/search.png" alt=""> חיפוש קבוצות ומפגשים</a>
+      <button type="button" class="create-nav" id="create-group"><span class="plus">+</span> יצירת קבוצה חדשה</button>
+    </nav>
+  </aside>
+  <div class="page">
+    <header class="topbar">
+      <span>קהילת הסטודנטים של בן-גוריון</span>
+      <div class="account-menu"><button type="button" id="account-toggle" class="account"><img src="images/person.png" alt=""><span id="account-name"></span><span
+            class="account-arrow"></span><span id="account-avatar" class="avatar"></span></button>
+        <div id="account-options" class="account-options" hidden><button type="button" id="profile-toggle"
+            class="button secondary"><img src="images/person.png" alt=""> פרופיל</button><button
+            type="button" id="logout" class="button secondary"><img src="images/logout.png" alt=""> התנתקות</button>
+          <div id="profile-info" hidden>
+            <p id="profile-email" dir="ltr"></p>
+            <p id="profile-program"></p>
+            <p id="profile-year"></p>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="content" id="main">
+      <header class="page-intro">
+        <div>
+          <h1>הקבוצות שלי</h1>
+          <p id="greeting"></p>
+        </div>
+        <img class="study-banner" src="images/study-banner.svg" alt="">
+      </header>
+      <section class="filters">
+        <h2 id="filters-title"><img src="images/filter.png" alt=""> סינון הקבוצות שלי</h2>
+        <div class="filter-grid home-filters">
+          <label for="filter-type">סוג פעילות<select id="filter-type">
+              <option value="">כל הסוגים</option>
+              <option value="study">קבוצות למידה</option>
+              <option value="social">מפגשים חברתיים</option>
+            </select></label>
+          <label for="filter-status">סטטוס<select id="filter-status">
+              <option value="">כל המצבים</option>
+              <option value="active">פעיל</option>
+              <option value="completed">הסתיים</option>
+            </select></label>
+        </div>
+      </section>
+      <p class="notice" id="group-notice" hidden></p>
+      <section class="group-section">
+        <div class="section-heading">
+          <h2 id="organized-title">קבוצות שיצרתי</h2><span class="count" id="organized-count"></span>
+        </div>
+        <div id="organized-list" class="group-list"></div>
+      </section>
+      <section class="group-section">
+        <div class="section-heading">
+          <h2 id="joined-title">קבוצות שהצטרפתי אליהן</h2><span class="count" id="joined-count"></span>
+        </div>
+        <div id="joined-list" class="group-list"></div>
+      </section>
+
+      <dialog id="group-dialog">
+        <div class="dialog-body">
+          <header class="dialog-header">
+            <h2 id="dialog-title"></h2>
+            <button id="close-dialog" class="button close-button" type="button" title="סגירת החלון">×</button>
+          </header>
+          <form id="group-form" novalidate>
+            <label for="meeting-name">שם הקבוצה <span class="required-mark">*</span><input id="meeting-name" required maxlength="70" autofocus></label>
+            <div class="form-grid">
+              <label for="meeting-type">סוג פעילות <span class="required-mark">*</span><select id="meeting-type" required>
+                  <option value="study">קבוצת למידה</option>
+                  <option value="social">מפגש חברתי</option>
+                </select></label>
+              <label for="meeting-category">קטגוריה <span class="required-mark">*</span><select id="meeting-category" required></select></label>
+            </div>
+            <div class="form-grid" id="academic-fields">
+              <label for="meeting-department">מחלקה <span class="required-mark">*</span><select id="meeting-department" required></select></label>
+              <label for="meeting-course">קורס <span class="required-mark">*</span><input id="meeting-course" type="text" placeholder="הזינו את שם הקורס" required></label>
+            </div>
+            <label for="meeting-description">תיאור הקבוצה <span class="required-mark">*</span><textarea id="meeting-description" required rows="2"
+                maxlength="350"></textarea></label>
+            <div class="form-grid">
+              <label for="meeting-location">מקום המפגש <span class="required-mark">*</span><input id="meeting-location" required maxlength="100"></label>
+              <div><label for="meeting-capacity">מספר משתתפים מרבי, כולל המארגן/ת <span class="required-mark">*</span></label>
+                <div class="capacity-control">
+                  <input id="meeting-capacity" type="number" min="2" max="255" step="1" required>
+                  <div class="capacity-arrows">
+                    <button type="button" id="capacity-up" title="הגדלת מספר המשתתפים">▲</button>
+                    <button type="button" id="capacity-down" title="הקטנת מספר המשתתפים">▼</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="form-grid meeting-date-grid">
+              <label for="meeting-date">תאריך מפגש <span class="required-mark">*</span><input id="meeting-date" type="date" required></label>
+              <label for="meeting-start">שעת התחלה <span class="required-mark">*</span><input id="meeting-start" type="time" required></label>
+              <label for="meeting-end">שעת סיום <span class="required-mark">*</span><input id="meeting-end" type="time" required></label>
+            </div>
+            <p id="group-form-error" class="notice error" hidden></p>
+            <div class="dialog-actions">
+              <button type="submit" id="save-group" class="button primary"></button>
+              <button type="button" id="cancel-group" class="button secondary">ביטול</button>
+            </div>
+          </form>
+        </div>
+      </dialog>
+      <dialog id="participants-dialog">
+        <div class="dialog-body">
+          <header class="dialog-header">
+            <h2 id="participants-title" tabindex="-1">משתתפים</h2>
+            <form method="dialog"><button class="button close-button" title="סגירת רשימת המשתתפים">×</button>
+            </form>
+          </header>
+          <p class="participants-summary" id="participants-summary"></p>
+          <ul class="participant-list" id="participant-list"></ul>
+          <p class="notice" id="participants-notice" hidden></p>
+        </div>
+      </dialog>
+    </main>
+    <footer class="site-footer"><span dir="ltr">StudentHub</span> <span> · </span> אוניברסיטת בן־גוריון בנגב</footer>
+  </div>
+</body>
+
+</html>

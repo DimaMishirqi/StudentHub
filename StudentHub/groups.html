@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>חיפוש קבוצות ומפגשים | StudentHub</title>
+  <link rel="icon" href="images/brand.png" type="image/png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/groups.js" defer></script>
+</head>
+
+<body data-page="discovery" class="app" hidden>
+  <aside class="sidebar">
+    <div class="side-heading">
+      <a class="brand" href="index.html"><img src="images/studenthub-logo.png"
+          alt="StudentHub" width="2172" height="724"></a>
+      <button type="button" class="menu-toggle button secondary" id="menu-toggle">☰ <span>תפריט</span></button>
+    </div>
+    <nav id="site-nav">
+      <a href="index.html"><img src="images/groups.png" alt=""> הקבוצות שלי</a>
+      <a href="groups.html" class="current-page"><img src="images/search.png" alt=""> חיפוש קבוצות ומפגשים</a>
+      <a class="create-nav" href="index.html?create=1"><span class="plus">+</span> יצירת קבוצה חדשה</a>
+    </nav>
+  </aside>
+  <div class="page">
+    <header class="topbar">
+      <span>קהילת הסטודנטים של בן-גוריון</span>
+      <div class="account-menu"><button type="button" id="account-toggle" class="account"><img src="images/person.png" alt=""><span id="account-name"></span><span
+            class="account-arrow"></span><span id="account-avatar" class="avatar"></span></button>
+        <div id="account-options" class="account-options" hidden><button type="button" id="profile-toggle"
+            class="button secondary"><img src="images/person.png" alt=""> פרופיל</button><button
+            type="button" id="logout" class="button secondary"><img src="images/logout.png" alt=""> התנתקות</button>
+          <div id="profile-info" hidden>
+            <p id="profile-email" dir="ltr"></p>
+            <p id="profile-program"></p>
+            <p id="profile-year"></p>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="content" id="main">
+      <header class="page-intro">
+        <div>
+          <h1>חיפוש קבוצות ומפגשים</h1>
+          <p>מצאו קבוצת למידה לקורס שלכם או הצטרפו למפגש חברתי בקמפוס.</p>
+        </div>
+        <img class="study-banner" src="images/study-banner.svg" alt="">
+      </header>
+      <form class="filters" id="search-form">
+        <h2 id="filters-title"><img src="images/filter.png" alt=""> חיפוש וסינון</h2>
+        <label for="group-search">חיפוש לפי שם הקבוצה, המפגש או הקורס
+          <input id="group-search" class="search-input" type="search" placeholder="למשל בניית מערכות מבוססות WEB">
+        </label>
+        <div class="filter-grid">
+          <label for="filter-type">סוג פעילות<select id="filter-type">
+              <option value="">כל הסוגים</option>
+              <option value="study">קבוצות למידה</option>
+              <option value="social">מפגשים חברתיים</option>
+            </select></label>
+          <label for="filter-category">קטגוריה<select id="filter-category">
+              <option value="">כל הקטגוריות</option>
+            </select></label>
+          <label for="filter-department">מחלקה<select id="filter-department">
+              <option value="">כל המחלקות</option>
+            </select></label>
+          <label for="filter-date">תאריך מפגש<input id="filter-date" type="date"></label>
+          <label for="filter-sort">מיון לפי מועד<select id="filter-sort">
+              <option value="near">קרוב ביותר</option>
+              <option value="far">רחוק ביותר</option>
+            </select></label>
+        </div>
+        <div class="filter-actions"><button class="text-button" type="button" id="reset-filters">איפוס מסננים</button>
+        </div>
+      </form>
+      <p class="notice" id="group-notice" hidden></p>
+      <section class="group-section">
+        <div class="section-heading">
+          <h2 id="results-title">קבוצות ומפגשים</h2><span class="count" id="result-count"></span>
+        </div>
+        <div id="result-list" class="group-list"></div>
+      </section>
+    </main>
+    <footer class="site-footer"><span dir="ltr">StudentHub</span> <span>·  </span> אוניברסיטת בן־גוריון בנגב</footer>
+  </div>
+</body>
+
+</html>

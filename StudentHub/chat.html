@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>צ׳אט הקבוצה | StudentHub</title>
+  <link rel="icon" href="images/brand.png" type="image/png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/chat.js" defer></script>
+</head>
+
+<body data-page="chat" class="app" hidden>
+  <aside class="sidebar">
+    <div class="side-heading">
+      <a class="brand" href="index.html"><img src="images/studenthub-logo.png"
+          alt="StudentHub" width="2172" height="724"></a>
+      <button type="button" class="menu-toggle button secondary" id="menu-toggle">☰ <span>תפריט</span></button>
+    </div>
+    <nav id="site-nav">
+      <a href="index.html"><img src="images/groups.png" alt=""> הקבוצות שלי</a>
+      <a href="groups.html"><img src="images/search.png" alt=""> חיפוש קבוצות ומפגשים</a>
+      <a class="create-nav" href="index.html?create=1"><span class="plus">+</span> יצירת קבוצה חדשה</a>
+    </nav>
+  </aside>
+  <div class="page">
+    <header class="topbar">
+      <span>קהילת הסטודנטים של בן־גוריון</span>
+      <div class="account-menu"><button type="button" id="account-toggle" class="account"><img src="images/person.png" alt=""><span id="account-name"></span><span
+            class="account-arrow"></span><span id="account-avatar" class="avatar"></span></button>
+        <div id="account-options" class="account-options" hidden><button type="button" id="profile-toggle"
+            class="button secondary"><img src="images/person.png" alt=""> פרופיל</button><button
+            type="button" id="logout" class="button secondary"><img src="images/logout.png" alt=""> התנתקות</button>
+          <div id="profile-info" hidden>
+            <p id="profile-email" dir="ltr"></p>
+            <p id="profile-program"></p>
+            <p id="profile-year"></p>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="content chat-content" id="main">
+      <a class="back-link" href="index.html"><span>→</span> חזרה לקבוצות שלי</a>
+      <header class="page-intro">
+        <div>
+          <h1 id="chat-title">צ׳אט הקבוצה</h1>
+          <p id="chat-details"></p>
+        </div>
+      </header>
+      <p id="chat-error" class="notice error" hidden></p>
+      <section id="chat-panel" class="chat-panel" hidden>
+        <h2 id="chat-heading"><img src="images/chat.png" alt=""> דיון הקבוצה</h2>
+        <div class="messages" id="messages" tabindex="0"></div>
+        <form id="message-form" novalidate>
+          <label for="message-text">הודעה חדשה<textarea id="message-text" rows="2" maxlength="700" required
+              placeholder="כתבו הודעה לקבוצה"></textarea></label>
+          <p id="message-error" class="notice error" hidden></p>
+          <button class="button primary" type="submit">שליחה</button>
+        </form>
+      </section>
+    </main>
+    <footer class="site-footer"><span dir="ltr">StudentHub</span> <span>·</span> אוניברסיטת בן־גוריון בנגב</footer>
+  </div>
+</body>
+
+</html>
